@@ -1,251 +1,45 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<script>
-(function() {
-  var baseUrl = window.location.href.replace(/\/[^\/]*$/, '/');
-  document.addEventListener('DOMContentLoaded', function() {
-    var links = document.querySelectorAll('a[href]');
-    links.forEach(function(link) {
-      var href = link.getAttribute('href');
-      if (href && !href.match(/^(https?:|mailto:|tel:|#|javascript:)/)) {
-        link.setAttribute('href', baseUrl + href);
-      }
-    });
-  });
-})();
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>医院 2026年9月经营汇总</title>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script>
-if(typeof echarts==='undefined'){document.write('<scr'+'ipt src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"><\/scr'+'ipt>')}
-</script>
-<style>
-
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>医院 2026年9月经营汇总</title><script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script><style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #333; padding: 12px; }
 .container { max-width: 1000px; margin: 0 auto; }
-.header { background: linear-gradient(135deg, #1a73e8, #4285f4); color: #fff; padding: 18px 20px; border-radius: 12px; margin-bottom: 14px; position: relative; }
-.header h1 { font-size: 20px; font-weight: 600; }
-.header .meta { font-size: 12px; opacity: 0.85; margin-top: 4px; }
-.nav-back { position: absolute; top: 14px; right: 16px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; background: rgba(255,255,255,0.2); border-radius: 6px; color: #fff; text-decoration: none; font-size: 12px; }
-.nav-back:hover { background: rgba(255,255,255,0.35); }
-.breadcrumb { font-size: 12px; color: #888; margin-bottom: 8px; }
-.breadcrumb a { color: #1a73e8; text-decoration: none; }
-.nav-row { display: flex; justify-content: space-between; margin-bottom: 14px; }
-.nav-link { display: inline-block; padding: 6px 14px; background: #fff; border-radius: 8px; color: #1a73e8; text-decoration: none; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.nav-link.disabled { color: #ccc; pointer-events: none; }
-.kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.kpi-card { flex: 1 1 calc(50% - 5px); min-width: 0; background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.kpi-card .label { font-size: 11px; color: #888; margin-bottom: 3px; }
-.kpi-card .value { font-size: 22px; font-weight: 700; color: #1a73e8; }
-.kpi-card .sub { font-size: 11px; color: #666; margin-top: 3px; }
-.kpi-card .up { color: #34a853; }
-.kpi-card .down { color: #ea4335; }
 .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
-.chart-box { width: 100%; height: 300px; }
-.chart-box-sm { width: 100%; height: 280px; }
-.chart-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.chart-row .card { flex: 1 1 calc(50% - 7px); min-width: 0; margin-bottom: 0; }
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
-th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #f0f0f0; }
 th { background: #f8f9fa; font-weight: 600; color: #555; font-size: 12px; position: sticky; top: 0; }
 tr:hover { background: #f8f9fa; }
-.alert-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-.alert-item { flex: 1 1 100%; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
-.alert-red { background: #fce8e6; border-left: 3px solid #d93025; }
-.alert-green { background: #e6f4ea; border-left: 3px solid #1e8e3e; }
-.alert-yellow { background: #fef7e0; border-left: 3px solid #e37400; }
-.footer { text-align: center; font-size: 11px; color: #aaa; padding: 12px 0; }
-.scroll-hint { display: none; font-size: 11px; color: #999; text-align: right; margin-bottom: 4px; }
 a { color: #1a73e8; text-decoration: none; }
 a:hover { text-decoration: underline; }
+.up { color: #34a853; }
+.down { color: #ea4335; }
+.footer { text-align: center; font-size: 11px; color: #aaa; padding: 12px 0; }
+.chart-box { width: 100%; height: 300px; }
+.chart-box-sm { width: 100%; height: 280px; }
+.breadcrumb { font-size: 12px; color: #888; margin-bottom: 12px; }
+.breadcrumb a { color: #1a73e8; }
 @media (min-width: 601px) {
   body { padding: 20px; }
-  .header { padding: 24px 32px; margin-bottom: 20px; }
-  .header h1 { font-size: 22px; }
-  .kpi-row { gap: 16px; margin-bottom: 20px; }
-  .kpi-card { flex: 1; padding: 18px 20px; }
-  .kpi-card .label { font-size: 12px; }
-  .kpi-card .value { font-size: 26px; }
-  .kpi-card .sub { font-size: 12px; }
-  .card { padding: 20px 24px; margin-bottom: 20px; }
-  .chart-box { height: 320px; }
+  .card { padding: 20px 24px; }
+  .card h2 { font-size: 16px; }
   table { font-size: 13px; }
-  .alert-item { flex: 1; font-size: 13px; }
+  th, td { padding: 8px 12px; }
 }
 @media (max-width: 600px) {
-  .kpi-card .value { font-size: 20px; }
   .chart-box { height: 260px; }
   .chart-box-sm { height: 240px; }
-  .scroll-hint { display: block; }
   table { font-size: 12px; }
   th, td { padding: 6px 8px; }
 }
-
-
-.header { background: linear-gradient(135deg, #1a73e8, #4285f4); color: #fff; padding: 18px 20px; border-radius: 12px; margin-bottom: 14px; position: relative; }
-.header h1 { font-size: 20px; font-weight: 600; }
-.header .meta { font-size: 12px; opacity: 0.85; margin-top: 4px; }
-.nav-back { position: absolute; top: 14px; right: 16px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; background: rgba(255,255,255,0.2); border-radius: 6px; color: #fff; text-decoration: none; font-size: 12px; }
-.nav-row { display: flex; justify-content: space-between; margin-bottom: 14px; }
-.nav-link { display: inline-block; padding: 6px 14px; background: #fff; border-radius: 8px; color: #1a73e8; text-decoration: none; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.nav-link.disabled { color: #ccc; pointer-events: none; }
-.kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.kpi-card { flex: 1 1 calc(50% - 5px); min-width: 0; background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); text-align: center; }
-.kpi-card .label { font-size: 11px; color: #888; margin-bottom: 4px; }
-.kpi-card .value { font-size: 22px; font-weight: 700; color: #1a73e8; }
-.kpi-card .unit { font-size: 12px; color: #888; }
-@media (min-width: 601px) { .kpi-card { flex: 1; padding: 18px 20px; } .kpi-card .value { font-size: 26px; } .header h1 { font-size: 22px; } }
-@media (max-width: 600px) { .kpi-card .value { font-size: 20px; } }
-
-</style>
-</head>
-<body>
-<div class="container">
-<div class="header">
-  <a href="index.html" class="nav-back">← 年度总览</a>
-  <h1>医院 9月经营汇总</h1>
-  <div class="meta">2026年9月 | 共30天数据</div>
-</div>
-<div class="breadcrumb"><a href="index.html">首页</a> &gt; <a href="index.html">2026年</a> &gt; 9月</div>
-<div class="nav-row">
-  <a href="08.html" class="nav-link">← 8月</a>
-  <a href="10.html" class="nav-link">10月 →</a>
-</div>
+</style></head><body><div class="container">
+<div class="header"><a href="index.html" class="nav-back">← 年度总览</a><h1>医院 9月经营汇总</h1><div class="meta">2026年9月 | 共30天数据 | 全口径</div></div>
+<div class="breadcrumb"><a href="index.html">首页</a> &gt; 9月</div><div class="nav-row"><a href='08.html' class='nav-link'>← 8月</a><a href='10.html' class='nav-link'>10月 →</a></div>
 <div class="kpi-row">
-  <div class="kpi-card"><div class="label">9月累计营收</div><div class="value">1334.45<span class="unit"> 万</span></div></div>
-  <div class="kpi-card"><div class="label">月度目标</div><div class="value">1173<span class="unit"> 万</span></div></div>
-  <div class="kpi-card"><div class="label">达成率</div><div class="value">113.8<span class="unit"> %</span></div></div>
-  <div class="kpi-card"><div class="label">日均营收</div><div class="value">44.48<span class="unit"> 万</span></div></div>
-</div>
-<div class="card">
-  <h2>📅 日历导航</h2>
-  <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; padding:8px 0;">
-    <div style="font-size:11px;color:#888;font-weight:600;">一</div>
-    <div style="font-size:11px;color:#888;font-weight:600;">二</div>
-    <div style="font-size:11px;color:#888;font-weight:600;">三</div>
-    <div style="font-size:11px;color:#888;font-weight:600;">四</div>
-    <div style="font-size:11px;color:#888;font-weight:600;">五</div>
-    <div style="font-size:11px;color:#888;font-weight:600;">六</div>
-    <div style="font-size:11px;color:#888;font-weight:600;">日</div>
-    <div></div><a href="0901.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">1</div><div style="color:#555;font-size:10px;">39.87万</div></div></a><a href="0902.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">2</div><div style="color:#555;font-size:10px;">37.35万</div></div></a><a href="0903.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">3</div><div style="color:#555;font-size:10px;">39.32万</div></div></a><a href="0904.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">4</div><div style="color:#555;font-size:10px;">43.52万</div></div></a><a href="0905.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">5</div><div style="color:#555;font-size:10px;">30.46万</div></div></a><a href="0906.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">6</div><div style="color:#555;font-size:10px;">22.74万</div></div></a><a href="0907.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">7</div><div style="color:#555;font-size:10px;">83.4万</div></div></a><a href="0908.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">8</div><div style="color:#555;font-size:10px;">128.97万</div></div></a><a href="0909.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">9</div><div style="color:#555;font-size:10px;">34.74万</div></div></a><a href="0910.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">10</div><div style="color:#555;font-size:10px;">35.91万</div></div></a><a href="0911.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">11</div><div style="color:#555;font-size:10px;">52.6万</div></div></a><a href="0912.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">12</div><div style="color:#555;font-size:10px;">28.16万</div></div></a><a href="0913.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">13</div><div style="color:#555;font-size:10px;">21.0万</div></div></a><a href="0914.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">14</div><div style="color:#555;font-size:10px;">30.31万</div></div></a><a href="0915.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">15</div><div style="color:#555;font-size:10px;">85.55万</div></div></a><a href="0916.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">16</div><div style="color:#555;font-size:10px;">45.71万</div></div></a><a href="0917.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">17</div><div style="color:#555;font-size:10px;">40.02万</div></div></a><a href="0918.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">18</div><div style="color:#555;font-size:10px;">34.02万</div></div></a><a href="0919.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">19</div><div style="color:#555;font-size:10px;">30.07万</div></div></a><a href="0920.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">20</div><div style="color:#555;font-size:10px;">24.59万</div></div></a><a href="0921.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">21</div><div style="color:#555;font-size:10px;">38.56万</div></div></a><a href="0922.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">22</div><div style="color:#555;font-size:10px;">95.98万</div></div></a><a href="0923.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">23</div><div style="color:#555;font-size:10px;">42.62万</div></div></a><a href="0924.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">24</div><div style="color:#555;font-size:10px;">40.78万</div></div></a><a href="0925.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">25</div><div style="color:#555;font-size:10px;">29.75万</div></div></a><a href="0926.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">26</div><div style="color:#555;font-size:10px;">36.39万</div></div></a><a href="0927.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">27</div><div style="color:#555;font-size:10px;">21.34万</div></div></a><a href="0928.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">28</div><div style="color:#555;font-size:10px;">44.75万</div></div></a><a href="0929.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">29</div><div style="color:#555;font-size:10px;">61.31万</div></div></a><a href="0930.html" style="text-decoration:none;"><div style="padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px;cursor:pointer;"><div style="font-weight:600;color:#1a73e8;">30</div><div style="color:#555;font-size:10px;">34.66万</div></div></a>
-  </div>
-</div>
-<div class="card"><h2>📊 每日营收趋势</h2><div id="dailyTrendChart" class="chart-box"></div></div>
-<div class="card"><h2>🏥 9月科室累计营收（全科室）</h2><div id="deptChartM" class="chart-box"></div></div>
-<div class="card"><h2>💊 9月累计收入结构</h2><div id="structChartM" class="chart-box-sm"></div></div>
-<div class="card">
-  <h2>🏡 颐养中心9月收入（纯康养·全口径应收）</h2>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>在住/账单人数</th><th>床位费(万)</th><th>护理费(万)</th><th>餐费(万)</th><th>消费券抵扣(万)</th><th>全口径应收(万)</th><th>其中现金(万)</th></tr></thead>
-    <tbody><tr><td>65</td><td>18.03</td><td>13.19</td><td>4.96</td><td>3.68</td><td><b>30.24</b></td><td>25.81</td></tr></tbody>
-  </table>
-  </div>
-  <div style="margin-top:10px;padding:12px 14px;background:#f0f7ff;border-left:4px solid #1a73e8;border-radius:6px;font-size:13px;color:#1a3a6b;">
-    📌 颐养为独立康养收入（床位+护理+餐），与HIS医疗收入不重复。计入颐养后，<b>9月全口径合计 1364.69万</b>，对1173万目标达成 <b>116.34%</b>。
-  </div>
-</div>
-<div class="card">
-  <h2>📋 每日营收明细</h2>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>日期</th><th>当日营收(万)</th><th>累计(万)</th><th>达成率</th><th>时间进度</th><th>进度差</th></tr></thead>
-    <tbody>
-    <tr><td><a href="0901.html">9/01 周二</a></td><td>39.87</td><td>39.87</td><td>3.4%</td><td>3.3333%</td><td><span class='up'>+0.07pp</span></td></tr>
-    <tr><td><a href="0902.html">9/02 周三</a></td><td>37.35</td><td>77.22</td><td>6.58%</td><td>6.6667%</td><td><span class='down'>-0.08pp</span></td></tr>
-    <tr><td><a href="0903.html">9/03 周四</a></td><td>39.32</td><td>116.54</td><td>9.94%</td><td>10.0%</td><td><span class='down'>-0.06pp</span></td></tr>
-    <tr><td><a href="0904.html">9/04 周五</a></td><td>43.52</td><td>160.07</td><td>13.65%</td><td>13.3333%</td><td><span class='up'>+0.31pp</span></td></tr>
-    <tr><td><a href="0905.html">9/05 周六</a></td><td>30.46</td><td>190.53</td><td>16.24%</td><td>16.6667%</td><td><span class='down'>-0.42pp</span></td></tr>
-    <tr><td><a href="0906.html">9/06 周日</a></td><td>22.74</td><td>213.27</td><td>18.18%</td><td>20.0%</td><td><span class='down'>-1.82pp</span></td></tr>
-    <tr><td><a href="0907.html">9/07 周一</a></td><td>83.4</td><td>296.67</td><td>25.29%</td><td>23.3333%</td><td><span class='up'>+1.96pp</span></td></tr>
-    <tr><td><a href="0908.html">9/08 周二</a></td><td>128.97</td><td>425.64</td><td>36.29%</td><td>26.6667%</td><td><span class='up'>+9.62pp</span></td></tr>
-    <tr><td><a href="0909.html">9/09 周三</a></td><td>34.74</td><td>460.38</td><td>39.25%</td><td>30.0%</td><td><span class='up'>+9.25pp</span></td></tr>
-    <tr><td><a href="0910.html">9/10 周四</a></td><td>35.91</td><td>496.29</td><td>42.31%</td><td>33.3333%</td><td><span class='up'>+8.98pp</span></td></tr>
-    <tr><td><a href="0911.html">9/11 周五</a></td><td>52.6</td><td>548.89</td><td>46.79%</td><td>36.6667%</td><td><span class='up'>+10.13pp</span></td></tr>
-    <tr><td><a href="0912.html">9/12 周六</a></td><td>28.16</td><td>577.05</td><td>49.19%</td><td>40.0%</td><td><span class='up'>+9.19pp</span></td></tr>
-    <tr><td><a href="0913.html">9/13 周日</a></td><td>21.0</td><td>598.05</td><td>50.98%</td><td>43.3333%</td><td><span class='up'>+7.65pp</span></td></tr>
-    <tr><td><a href="0914.html">9/14 周一</a></td><td>30.31</td><td>628.36</td><td>53.57%</td><td>46.6667%</td><td><span class='up'>+6.9pp</span></td></tr>
-    <tr><td><a href="0915.html">9/15 周二</a></td><td>85.55</td><td>714.08</td><td>60.88%</td><td>50.0%</td><td><span class='up'>+10.88pp</span></td></tr>
-    <tr><td><a href="0916.html">9/16 周三</a></td><td>45.71</td><td>759.8</td><td>64.77%</td><td>53.3333%</td><td><span class='up'>+11.44pp</span></td></tr>
-    <tr><td><a href="0917.html">9/17 周四</a></td><td>40.02</td><td>799.81</td><td>68.18%</td><td>56.6667%</td><td><span class='up'>+11.52pp</span></td></tr>
-    <tr><td><a href="0918.html">9/18 周五</a></td><td>34.02</td><td>833.83</td><td>71.09%</td><td>60.0%</td><td><span class='up'>+11.09pp</span></td></tr>
-    <tr><td><a href="0919.html">9/19 周六</a></td><td>30.07</td><td>863.9</td><td>73.65%</td><td>63.3333%</td><td><span class='up'>+10.32pp</span></td></tr>
-    <tr><td><a href="0920.html">9/20 周日</a></td><td>24.59</td><td>888.5</td><td>75.75%</td><td>66.6667%</td><td><span class='up'>+9.08pp</span></td></tr>
-    <tr><td><a href="0921.html">9/21 周一</a></td><td>38.56</td><td>927.06</td><td>79.03%</td><td>70.0%</td><td><span class='up'>+9.03pp</span></td></tr>
-    <tr><td><a href="0922.html">9/22 周二</a></td><td>95.98</td><td>1023.04</td><td>87.22%</td><td>73.3333%</td><td><span class='up'>+13.88pp</span></td></tr>
-    <tr><td><a href="0923.html">9/23 周三</a></td><td>42.62</td><td>1065.65</td><td>90.85%</td><td>76.6667%</td><td><span class='up'>+14.18pp</span></td></tr>
-    <tr><td><a href="0924.html">9/24 周四</a></td><td>40.78</td><td>1106.43</td><td>94.32%</td><td>80.0%</td><td><span class='up'>+14.32pp</span></td></tr>
-    <tr><td><a href="0925.html">9/25 周五</a></td><td>29.75</td><td>1136.18</td><td>96.86%</td><td>83.3333%</td><td><span class='up'>+13.53pp</span></td></tr>
-    <tr><td><a href="0926.html">9/26 周六</a></td><td>36.39</td><td>1172.57</td><td>99.96%</td><td>86.6667%</td><td><span class='up'>+13.3pp</span></td></tr>
-    <tr><td><a href="0927.html">9/27 周日</a></td><td>21.34</td><td>1193.91</td><td>101.78%</td><td>90.0%</td><td><span class='up'>+11.78pp</span></td></tr>
-    <tr><td><a href="0928.html">9/28 周一</a></td><td>44.75</td><td>1238.65</td><td>105.6%</td><td>93.3333%</td><td><span class='up'>+12.26pp</span></td></tr>
-    <tr><td><a href="0929.html">9/29 周二</a></td><td>61.31</td><td>1299.96</td><td>110.82%</td><td>96.6667%</td><td><span class='up'>+14.16pp</span></td></tr>
-    <tr><td><a href="0930.html">9/30 周三</a></td><td>34.66</td><td>1334.62</td><td>113.78%</td><td>100.0%</td><td><span class='up'>+13.78pp</span></td></tr>
-    </tbody>
-  </table>
-  </div>
-</div>
-<div class="footer">医院经营日报系统 v2 | 数据来源：HIS系统 + WPS健管中心报表</div>
-</div>
-
-<script>
-function isMobile() { return window.innerWidth <= 600; }
-var dailyTrendChart = echarts.init(document.getElementById('dailyTrendChart'));
-dailyTrendChart.setOption({
-  tooltip: { trigger: 'axis', formatter: function(p) { return p[0].name + '<br/>' + p.map(function(s){ return s.marker + s.seriesName + ': ' + s.value + '万'; }).join('<br/>'); } },
-  legend: { data: ["日营收", "均值"], top: 5, textStyle: { fontSize: isMobile() ? 10 : 12 } },
-  grid: { left: isMobile() ? 40 : 50, right: isMobile() ? 15 : 30, bottom: 35, top: 45 },
-  xAxis: { type: 'category', data: ["9/1", "9/2", "9/3", "9/4", "9/5", "9/6", "9/7", "9/8", "9/9", "9/10", "9/11", "9/12", "9/13", "9/14", "9/15", "9/16", "9/17", "9/18", "9/19", "9/20", "9/21", "9/22", "9/23", "9/24", "9/25", "9/26", "9/27", "9/28", "9/29", "9/30"], axisLabel: { fontSize: isMobile() ? 10 : 11 } },
-  yAxis: { type: 'value', name: '万元', min: 16, max: 133, axisLabel: { formatter: '{value}', fontSize: isMobile() ? 10 : 11 } },
-  series: [
-    { name: '日营收', type: 'bar', data: [39.87, 37.35, 39.32, 43.52, 30.46, 22.74, 83.4, 128.97, 34.74, 35.91, 52.6, 28.16, 21.0, 30.31, 85.55, 45.71, 40.02, 34.02, 30.07, 24.59, 38.56, 95.98, 42.62, 40.78, 29.75, 36.39, 21.34, 44.75, 61.31, 34.66],
-      itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#4285f4' }, { offset: 1, color: '#1a73e8' }]), borderRadius: [4, 4, 0, 0] },
-      barMaxWidth: 30,
-      label: { show: !isMobile(), position: 'top', fontSize: 9, formatter: '{c}' }
-    },
-    { name: '均值', type: 'line', data: [39.87, 38.61, 38.85, 40.02, 38.11, 35.55, 42.38, 53.21, 51.15, 49.63, 49.9, 48.09, 46.0, 44.88, 47.61, 47.49, 47.05, 46.32, 45.47, 44.42, 44.15, 46.5, 46.33, 46.1, 45.45, 45.1, 44.22, 44.24, 44.83, 44.49],
-      smooth: true, symbol: 'circle', symbolSize: isMobile() ? 4 : 6,
-      lineStyle: { width: 2, type: 'dashed', color: '#ea4335' },
-      itemStyle: { color: '#ea4335' }
-    }
-  ]
-});
-var deptChartM = echarts.init(document.getElementById('deptChartM'));
-deptChartM.setOption({
-  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-  grid: { left: isMobile() ? 80 : 100, right: isMobile() ? 50 : 40, bottom: 20, top: 10 },
-  xAxis: { type: 'value', name: '万元', axisLabel: { formatter: '{value}', fontSize: isMobile() ? 10 : 11 } },
-  yAxis: { type: 'category', data: ["病案室", "病理科", "超声科", "放射科（介入医学科）", "核医学科", "检验科", "手术室", "输血科", "药学部", "烧伤整形科", "护理门诊", "胸外科", "产科", "麻醉科", "口腔科", "皮肤科", "内分泌科", "眼科", "耳鼻喉科", "普外科", "神经外科", "儿科", "老年病科", "呼吸内科", "山大生殖专家门诊", "肿瘤科", "医学美容中心", "门诊部", "妇科", "消化内科", "泌尿外科", "腋臭项目", "肾内科", "骨科", "中医康复二组", "重症医学科", "急诊科", "健康管理中心", "心内科", "中医康复科", "神经肿瘤科", "神经内科"], axisLabel: { fontSize: isMobile() ? 10 : 12 } },
-  series: [{
-    type: 'bar', barWidth: isMobile() ? 14 : 18, data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.33, 0.94, 1.48, 1.8, 1.81, 3.38, 3.98, 5.23, 5.69, 5.81, 7.24, 8.32, 9.75, 13.41, 13.62, 15.83, 17.13, 18.31, 24.18, 35.15, 36.26, 47.79, 50.17, 50.88, 51.39, 51.59, 63.19, 73.47, 78.47, 132.26, 231.69, 273.88],
-    itemStyle: { borderRadius: [0, 4, 4, 0], color: function(p) {
-      var colors = ['#0d47a1','#174ea6','#1967d2','#1a73e8','#1a73e8','#1a73e8','#4285f4','#669df6','#8ab4f8','#aecbfa'];
-      return colors[p.dataIndex] || '#1a73e8';
-    } },
-    label: { show: true, position: 'right', formatter: function(p) { return p.value + '万(' + (p.value / 1334.45 * 100).toFixed(1) + '%)'; }, fontSize: isMobile() ? 9 : 11 }
-  }]
-});
-var structChartM = echarts.init(document.getElementById('structChartM'));
-structChartM.setOption({
-  tooltip: { trigger: 'item', formatter: '{b}: {c}万 ({d}%)' },
-  legend: { orient: isMobile() ? 'horizontal' : 'vertical', left: isMobile() ? 'center' : 'auto', right: isMobile() ? 'auto' : 10, bottom: isMobile() ? 5 : 'auto', top: isMobile() ? 'auto' : 'center', textStyle: { fontSize: isMobile() ? 10 : 11 } },
-  series: [{ type: 'pie', radius: ['35%', '65%'], center: isMobile() ? ['50%', '40%'] : ['35%', '50%'], label: { show: false },
-    data: [
-      { value: 313.79, name: '药品', itemStyle: { color: '#1a73e8' } },
-      { value: 344.06, name: '耗材', itemStyle: { color: '#4285f4' } },
-      { value: 134.02, name: '检查', itemStyle: { color: '#34a853' } },
-      { value: 224.25, name: '治疗', itemStyle: { color: '#fbbc04' } },
-      { value: 318.33, name: '其他', itemStyle: { color: '#9aa0a6' } }
-    ]
-  }]
-});
-window.addEventListener('resize', function() { dailyTrendChart.resize(); deptChartM.resize(); structChartM.resize(); });
-</script>
-</body>
-</html>
+<div class="kpi-card"><div class="label">9月累计（全口径）</div><div class="value">1408.1<span class="unit"> 万</span></div><div class="sub">HIS 1334.62 + 健管 73.48</div></div>
+<div class="kpi-card"><div class="label">月度目标</div><div class="value">1300<span class="unit"> 万</span></div></div>
+<div class="kpi-card"><div class="label">达成率</div><div class="value">108.32<span class="unit"> %</span></div></div>
+<div class="kpi-card"><div class="label">日均营收</div><div class="value">46.94<span class="unit"> 万</span></div></div></div>
+<div class="card"><h2>📅 日历导航</h2><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div><div></div><a href='0901.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>1</b><br><span style='font-size:10px;color:#555'>41.01万</span></div></a><a href='0902.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>2</b><br><span style='font-size:10px;color:#555'>38.03万</span></div></a><a href='0903.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>3</b><br><span style='font-size:10px;color:#555'>40.2万</span></div></a><a href='0904.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>4</b><br><span style='font-size:10px;color:#555'>45.38万</span></div></a><a href='0905.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>5</b><br><span style='font-size:10px;color:#555'>32.91万</span></div></a><a href='0906.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>6</b><br><span style='font-size:10px;color:#555'>23.51万</span></div></a><a href='0907.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>7</b><br><span style='font-size:10px;color:#555'>83.6万</span></div></a><a href='0908.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>8</b><br><span style='font-size:10px;color:#555'>132.03万</span></div></a><a href='0909.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>9</b><br><span style='font-size:10px;color:#555'>38.27万</span></div></a><a href='0910.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>10</b><br><span style='font-size:10px;color:#555'>38.91万</span></div></a><a href='0911.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>11</b><br><span style='font-size:10px;color:#555'>56.16万</span></div></a><a href='0912.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>12</b><br><span style='font-size:10px;color:#555'>32.67万</span></div></a><a href='0913.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>13</b><br><span style='font-size:10px;color:#555'>24.8万</span></div></a><a href='0914.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>14</b><br><span style='font-size:10px;color:#555'>30.48万</span></div></a><a href='0915.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>15</b><br><span style='font-size:10px;color:#555'>89.78万</span></div></a><a href='0916.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>16</b><br><span style='font-size:10px;color:#555'>51.44万</span></div></a><a href='0917.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>17</b><br><span style='font-size:10px;color:#555'>45.17万</span></div></a><a href='0918.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>18</b><br><span style='font-size:10px;color:#555'>36.51万</span></div></a><a href='0919.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>19</b><br><span style='font-size:10px;color:#555'>33.97万</span></div></a><a href='0920.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>20</b><br><span style='font-size:10px;color:#555'>26.74万</span></div></a><a href='0921.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>21</b><br><span style='font-size:10px;color:#555'>38.61万</span></div></a><a href='0922.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>22</b><br><span style='font-size:10px;color:#555'>99.95万</span></div></a><a href='0923.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>23</b><br><span style='font-size:10px;color:#555'>45.46万</span></div></a><a href='0924.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>24</b><br><span style='font-size:10px;color:#555'>42.29万</span></div></a><a href='0925.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>25</b><br><span style='font-size:10px;color:#555'>29.75万</span></div></a><a href='0926.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>26</b><br><span style='font-size:10px;color:#555'>36.39万</span></div></a><a href='0927.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>27</b><br><span style='font-size:10px;color:#555'>21.34万</span></div></a><a href='0928.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>28</b><br><span style='font-size:10px;color:#555'>46.38万</span></div></a><a href='0929.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>29</b><br><span style='font-size:10px;color:#555'>67.3万</span></div></a><a href='0930.html' style='text-decoration:none'><div style='padding:6px 2px;border-radius:6px;background:#f0f4ff;font-size:12px'><b style='color:#1a73e8'>30</b><br><span style='font-size:10px;color:#555'>38.91万</span></div></a></div></div>
+<div class="card"><h2>📊 每日营收趋势（全口径）</h2><div id="monthChart" class="chart-box"></div></div>
+<div class="card"><h2>📋 每日营收明细（全口径）</h2><div class="table-wrap"><table><thead><tr><th>日期</th><th>当日营收(万)</th><th>累计(万)</th><th>达成率</th><th>时间进度</th><th>进度差</th></tr></thead><tbody><tr><td><a href='0901.html'>9/01 周二</a></td><td><b>41.01</b><br><span style='font-size:11px;color:#888'>HIS 39.87+健管1.13</span></td><td>41.01</td><td>3.15%</td><td>3.3333%</td><td><span class='down'>-0.18pp</span></td></tr><tr><td><a href='0902.html'>9/02 周三</a></td><td><b>38.03</b><br><span style='font-size:11px;color:#888'>HIS 37.35+健管0.68</span></td><td>79.04</td><td>6.08%</td><td>6.6667%</td><td><span class='down'>-0.59pp</span></td></tr><tr><td><a href='0903.html'>9/03 周四</a></td><td><b>40.2</b><br><span style='font-size:11px;color:#888'>HIS 39.32+健管0.89</span></td><td>119.24</td><td>9.17%</td><td>10.0%</td><td><span class='down'>-0.83pp</span></td></tr><tr><td><a href='0904.html'>9/04 周五</a></td><td><b>45.38</b><br><span style='font-size:11px;color:#888'>HIS 43.52+健管1.85</span></td><td>164.62</td><td>12.66%</td><td>13.3333%</td><td><span class='down'>-0.67pp</span></td></tr><tr><td><a href='0905.html'>9/05 周六</a></td><td><b>32.91</b><br><span style='font-size:11px;color:#888'>HIS 30.46+健管2.44</span></td><td>197.52</td><td>15.19%</td><td>16.6667%</td><td><span class='down'>-1.48pp</span></td></tr><tr><td><a href='0906.html'>9/06 周日</a></td><td><b>23.51</b><br><span style='font-size:11px;color:#888'>HIS 22.74+健管0.77</span></td><td>221.03</td><td>17.0%</td><td>20.0%</td><td><span class='down'>-3.0pp</span></td></tr><tr><td><a href='0907.html'>9/07 周一</a></td><td><b>83.6</b><br><span style='font-size:11px;color:#888'>HIS 83.4+健管0.2</span></td><td>304.63</td><td>23.43%</td><td>23.3333%</td><td><span class='up'>+0.1pp</span></td></tr><tr><td><a href='0908.html'>9/08 周二</a></td><td><b>132.03</b><br><span style='font-size:11px;color:#888'>HIS 128.97+健管3.06</span></td><td>436.66</td><td>33.59%</td><td>26.6667%</td><td><span class='up'>+6.92pp</span></td></tr><tr><td><a href='0909.html'>9/09 周三</a></td><td><b>38.27</b><br><span style='font-size:11px;color:#888'>HIS 34.74+健管3.53</span></td><td>474.93</td><td>36.53%</td><td>30.0%</td><td><span class='up'>+6.53pp</span></td></tr><tr><td><a href='0910.html'>9/10 周四</a></td><td><b>38.91</b><br><span style='font-size:11px;color:#888'>HIS 35.91+健管3.01</span></td><td>513.84</td><td>39.53%</td><td>33.3333%</td><td><span class='up'>+6.2pp</span></td></tr><tr><td><a href='0911.html'>9/11 周五</a></td><td><b>56.16</b><br><span style='font-size:11px;color:#888'>HIS 52.6+健管3.55</span></td><td>570.0</td><td>43.85%</td><td>36.6667%</td><td><span class='up'>+7.18pp</span></td></tr><tr><td><a href='0912.html'>9/12 周六</a></td><td><b>32.67</b><br><span style='font-size:11px;color:#888'>HIS 28.16+健管4.51</span></td><td>602.67</td><td>46.36%</td><td>40.0%</td><td><span class='up'>+6.36pp</span></td></tr><tr><td><a href='0913.html'>9/13 周日</a></td><td><b>24.8</b><br><span style='font-size:11px;color:#888'>HIS 21.0+健管3.8</span></td><td>627.47</td><td>48.27%</td><td>43.3333%</td><td><span class='up'>+4.94pp</span></td></tr><tr><td><a href='0914.html'>9/14 周一</a></td><td><b>30.48</b><br><span style='font-size:11px;color:#888'>HIS 30.31+健管0.17</span></td><td>657.95</td><td>50.61%</td><td>46.6667%</td><td><span class='up'>+3.94pp</span></td></tr><tr><td><a href='0915.html'>9/15 周二</a></td><td><b>89.78</b><br><span style='font-size:11px;color:#888'>HIS 85.55+健管4.23</span></td><td>747.9</td><td>57.53%</td><td>50.0%</td><td><span class='up'>+7.53pp</span></td></tr><tr><td><a href='0916.html'>9/16 周三</a></td><td><b>51.44</b><br><span style='font-size:11px;color:#888'>HIS 45.71+健管5.72</span></td><td>799.34</td><td>61.49%</td><td>53.3333%</td><td><span class='up'>+8.16pp</span></td></tr><tr><td><a href='0917.html'>9/17 周四</a></td><td><b>45.17</b><br><span style='font-size:11px;color:#888'>HIS 40.02+健管5.16</span></td><td>844.51</td><td>64.96%</td><td>56.6667%</td><td><span class='up'>+8.29pp</span></td></tr><tr><td><a href='0918.html'>9/18 周五</a></td><td><b>36.51</b><br><span style='font-size:11px;color:#888'>HIS 34.02+健管2.49</span></td><td>881.02</td><td>67.77%</td><td>60.0%</td><td><span class='up'>+7.77pp</span></td></tr><tr><td><a href='0919.html'>9/19 周六</a></td><td><b>33.97</b><br><span style='font-size:11px;color:#888'>HIS 30.07+健管3.89</span></td><td>914.99</td><td>70.38%</td><td>63.3333%</td><td><span class='up'>+7.05pp</span></td></tr><tr><td><a href='0920.html'>9/20 周日</a></td><td><b>26.74</b><br><span style='font-size:11px;color:#888'>HIS 24.59+健管2.14</span></td><td>941.72</td><td>72.44%</td><td>66.6667%</td><td><span class='up'>+5.77pp</span></td></tr><tr><td><a href='0921.html'>9/21 周一</a></td><td><b>38.61</b><br><span style='font-size:11px;color:#888'>HIS 38.56+健管0.05</span></td><td>980.34</td><td>75.41%</td><td>70.0%</td><td><span class='up'>+5.41pp</span></td></tr><tr><td><a href='0922.html'>9/22 周二</a></td><td><b>99.95</b><br><span style='font-size:11px;color:#888'>HIS 95.98+健管3.97</span></td><td>1080.28</td><td>83.1%</td><td>73.3333%</td><td><span class='up'>+9.77pp</span></td></tr><tr><td><a href='0923.html'>9/23 周三</a></td><td><b>45.46</b><br><span style='font-size:11px;color:#888'>HIS 42.62+健管2.84</span></td><td>1125.74</td><td>86.6%</td><td>76.6667%</td><td><span class='up'>+9.93pp</span></td></tr><tr><td><a href='0924.html'>9/24 周四</a></td><td><b>42.29</b><br><span style='font-size:11px;color:#888'>HIS 40.78+健管1.51</span></td><td>1168.04</td><td>89.85%</td><td>80.0%</td><td><span class='up'>+9.85pp</span></td></tr><tr><td><a href='0925.html'>9/25 周五</a></td><td><b>29.75</b><br><span style='font-size:11px;color:#888'>HIS 29.75+健管0.0</span></td><td>1197.78</td><td>92.14%</td><td>83.3333%</td><td><span class='up'>+8.81pp</span></td></tr><tr><td><a href='0926.html'>9/26 周六</a></td><td><b>36.39</b><br><span style='font-size:11px;color:#888'>HIS 36.39+健管0.0</span></td><td>1234.17</td><td>94.94%</td><td>86.6667%</td><td><span class='up'>+8.27pp</span></td></tr><tr><td><a href='0927.html'>9/27 周日</a></td><td><b>21.34</b><br><span style='font-size:11px;color:#888'>HIS 21.34+健管0.0</span></td><td>1255.51</td><td>96.58%</td><td>90.0%</td><td><span class='up'>+6.58pp</span></td></tr><tr><td><a href='0928.html'>9/28 周一</a></td><td><b>46.38</b><br><span style='font-size:11px;color:#888'>HIS 44.75+健管1.63</span></td><td>1301.89</td><td>100.15%</td><td>93.3333%</td><td><span class='up'>+6.82pp</span></td></tr><tr><td><a href='0929.html'>9/29 周二</a></td><td><b>67.3</b><br><span style='font-size:11px;color:#888'>HIS 61.31+健管6.0</span></td><td>1369.19</td><td>105.32%</td><td>96.6667%</td><td><span class='up'>+8.65pp</span></td></tr><tr><td><a href='0930.html'>9/30 周三</a></td><td><b>38.91</b><br><span style='font-size:11px;color:#888'>HIS 34.66+健管4.25</span></td><td>1408.1</td><td>108.32%</td><td>100.0%</td><td><span class='up'>+8.32pp</span></td></tr></tbody></table></div></div>
+<div class="footer">医院经营日报系统 v2 | 全口径=HIS剔健管+WPS健管实收</div></div>
+<script>var c=echarts.init(document.getElementById('monthChart'));c.setOption({tooltip:{trigger:'axis'},legend:{data:['当日全口径','月累计']},grid:{left:55,right:55,bottom:35,top:45},xAxis:{type:'category',data:["9/1", "9/2", "9/3", "9/4", "9/5", "9/6", "9/7", "9/8", "9/9", "9/10", "9/11", "9/12", "9/13", "9/14", "9/15", "9/16", "9/17", "9/18", "9/19", "9/20", "9/21", "9/22", "9/23", "9/24", "9/25", "9/26", "9/27", "9/28", "9/29", "9/30"]},yAxis:[{type:'value',name:'当日(万)'},{type:'value',name:'累计(万)'}],series:[{name:'当日全口径',type:'bar',data:[41.01, 38.03, 40.2, 45.38, 32.91, 23.51, 83.6, 132.03, 38.27, 38.91, 56.16, 32.67, 24.8, 30.48, 89.78, 51.44, 45.17, 36.51, 33.97, 26.74, 38.61, 99.95, 45.46, 42.29, 29.75, 36.39, 21.34, 46.38, 67.3, 38.91],itemStyle:{color:'#4285f4'},label:{show:true,position:'top',fontSize:9}},{name:'月累计',type:'line',yAxisIndex:1,data:[41.01, 79.04, 119.24, 164.62, 197.52, 221.03, 304.63, 436.66, 474.93, 513.84, 570.0, 602.67, 627.47, 657.95, 747.9, 799.34, 844.51, 881.02, 914.99, 941.72, 980.34, 1080.28, 1125.74, 1168.04, 1197.78, 1234.17, 1255.51, 1301.89, 1369.19, 1408.1],itemStyle:{color:'#34a853'}}]});window.addEventListener('resize',function(){c.resize()});</script></body></html>

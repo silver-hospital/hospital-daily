@@ -19,11 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
 <title>医院经营日报 | 2026年11月01日</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script>
-if(typeof echarts==='undefined'){document.write('<scr'+'ipt src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"><\/scr'+'ipt>')}
-</script>
 <style>
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #333; padding: 12px; }
 .container { max-width: 1000px; margin: 0 auto; }
@@ -62,8 +58,6 @@ tr:hover { background: #f8f9fa; }
 .alert-yellow { background: #fef7e0; border-left: 3px solid #e37400; }
 .footer { text-align: center; font-size: 11px; color: #aaa; padding: 12px 0; }
 .scroll-hint { display: none; font-size: 11px; color: #999; text-align: right; margin-bottom: 4px; }
-a { color: #1a73e8; text-decoration: none; }
-a:hover { text-decoration: underline; }
 @media (min-width: 601px) {
   body { padding: 20px; }
   .header { padding: 24px 32px; margin-bottom: 20px; }
@@ -84,9 +78,7 @@ a:hover { text-decoration: underline; }
   .chart-box-sm { height: 240px; }
   .scroll-hint { display: block; }
   table { font-size: 12px; }
-  th, td { padding: 6px 8px; }
 }
-
 </style>
 </head>
 <body>
@@ -102,19 +94,19 @@ a:hover { text-decoration: underline; }
 
 <div class="nav-row">
   <a href="1031.html" class="nav-link">← 前一天</a>
-  <span class="nav-link disabled">已是最后一天</span>
+  <a href="1102.html" class="nav-link">后一天 →</a>
 </div>
 
 <div class="kpi-row">
   <div class="kpi-card">
-    <div class="label">今日营收</div>
+    <div class="label">今日营收（全口径）</div>
     <div class="value">26.53<span style="font-size:14px;color:#888">万</span></div>
-    <div class="sub">目标43.33万 <span class="down">-16.8万</span></div>
+    <div class="sub">目标43.33万 <span class="down">-16.8万</span><br>HIS 21.66 + 健管 4.87</div>
   </div>
   <div class="kpi-card">
-    <div class="label">11月累计</div>
+    <div class="label">11月累计（全口径）</div>
     <div class="value">26.53<span style="font-size:14px;color:#888">万</span></div>
-    <div class="sub">目标1300万 | 达成 <span class="up">2.04%</span></div>
+    <div class="sub">目标1300万 | 达成 <span class="up">2.04%</span><br>HIS 21.66 + 健管 4.87</div>
   </div>
   <div class="kpi-card">
     <div class="label">时间进度</div>
@@ -129,43 +121,34 @@ a:hover { text-decoration: underline; }
 </div>
 
 <div class="card">
-  <h2>一、营收趋势</h2>
+  <h2>📈 营收趋势</h2>
   <div id="trendChart" class="chart-box"></div>
 </div>
 
 <div class="card">
-  <h2>二、健管中心营收趋势</h2>
-  <div style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap">
-    <div style="flex:1;min-width:140px;background:#f0f7ff;border-left:3px solid #1890ff;padding:10px 14px;border-radius:6px">
-      <div style="font-size:12px;color:#666">当月累计已完成</div>
-      <div style="font-size:22px;font-weight:700;color:#1890ff">4.87<span style="font-size:13px;color:#888;font-weight:400">&nbsp;万</span></div>
-    </div>
-    <div style="flex:1;min-width:140px;background:#f6ffed;border-left:3px solid #52c41a;padding:10px 14px;border-radius:6px">
-      <div style="font-size:12px;color:#666">年度累计已完成</div>
-      <div style="font-size:22px;font-weight:700;color:#52c41a">513.7<span style="font-size:13px;color:#888;font-weight:400">&nbsp;万</span></div>
-    </div>
-  </div>
+  <h2>🩺 健管中心营收趋势 <span style="font-size:12px;color:#888;font-weight:400">（WPS 实际收款口径）</span></h2>
+  <div style="font-size:13px;color:#444;line-height:1.8;margin:2px 0 8px;background:#f8f9fa;border-radius:6px;padding:8px 12px">📊 年度累计 <b style="color:#1a73e8">513.67 万</b><span style="font-size:11px;color:#999">（1/1–11/1，全年WPS实收，上半年为月度数）</span>　|　本月累计 <b style="color:#1a73e8">4.87 万</b>（1 天，日均 <b>4.87 万</b>）　|　本周 10/26–11/1：<b>26.95 万</b>　|　上周同期 10/19–10/25：21.73 万，环比 <b style="color:#188038">+24.0%</b></div>
   <div id="jianguanChart" class="chart-box" style="height:220px"></div>
 </div>
 
 <div class="card">
-  <h2>三、科室营收 TOP10（当日）</h2>
+  <h2>🏥 科室营收 TOP10（当日）</h2>
   <div id="deptChart" class="chart-box"></div>
 </div>
 
 <div class="chart-row">
   <div class="card">
-    <h2>四、当月累计收入结构</h2>
+    <h2>💊 当月累计收入结构</h2>
     <div id="structChart" class="chart-box-sm"></div>
   </div>
   <div class="card">
-    <h2>五、月度达成进度</h2>
+    <h2>📊 达成 vs 时间进度</h2>
     <div id="progressChart" class="chart-box-sm"></div>
   </div>
 </div>
 
 <div class="card">
-  <h2>六、科室营收明细（全科室·本月累计）</h2>
+  <h2>科室营收明细 TOP10（本月累计）</h2>
   <div class="scroll-hint">← 左右滑动查看完整表格 →</div>
   <div class="table-wrap">
     <table>
@@ -173,59 +156,27 @@ a:hover { text-decoration: underline; }
         <tr><th>#</th><th>科室</th><th>当日营收(万)</th><th>当日占比</th><th>累计(万)</th><th>累计占比</th><th>药耗占比</th><th>一句话总结</th></tr>
       </thead>
       <tbody>
-    <tr><td>1</td><td>神经肿瘤科</td><td><b>5.11</b></td><td>19.26%</td><td><b>5.11</b></td><td>19.26%</td><td>91.53%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>药耗占比91.53%，结构偏重</span></td></tr>
-    <tr><td>2</td><td>健康管理中心</td><td><b>4.87</b></td><td>18.36%</td><td><b>4.87</b></td><td>18.36%</td><td>0.0%</td><td>收入结构均衡</td></tr>
-    <tr><td>3</td><td>骨科</td><td><b>2.06</b></td><td>7.76%</td><td><b>2.06</b></td><td>7.76%</td><td>37.34%</td><td>检查为主(15.84%)</td></tr>
-    <tr><td>4</td><td>中医康复二组</td><td><b>2.06</b></td><td>7.76%</td><td><b>2.06</b></td><td>7.76%</td><td>4.89%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>5</td><td>神经内科</td><td><b>1.79</b></td><td>6.75%</td><td><b>1.79</b></td><td>6.75%</td><td>23.12%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>6</td><td>中医康复科</td><td><b>1.72</b></td><td>6.48%</td><td><b>1.72</b></td><td>6.48%</td><td>17.31%</td><td>收入结构均衡</td></tr>
-    <tr><td>7</td><td>急诊科</td><td><b>1.59</b></td><td>5.99%</td><td><b>1.59</b></td><td>5.99%</td><td>12.46%</td><td>检查为主(56.21%)</td></tr>
-    <tr><td>8</td><td>重症医学科</td><td><b>1.55</b></td><td>5.84%</td><td><b>1.55</b></td><td>5.84%</td><td>48.52%</td><td>收入结构均衡</td></tr>
-    <tr><td>9</td><td>心内科</td><td><b>0.93</b></td><td>3.51%</td><td><b>0.93</b></td><td>3.51%</td><td>55.92%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>当日药耗占比55.92%</span></td></tr>
-    <tr><td>10</td><td>医学美容中心</td><td><b>0.67</b></td><td>2.53%</td><td><b>0.67</b></td><td>2.53%</td><td>1.34%</td><td>收入结构均衡</td></tr>
-    <tr><td>11</td><td>妇科</td><td><b>0.62</b></td><td>2.34%</td><td><b>0.62</b></td><td>2.34%</td><td>44.58%</td><td>收入结构均衡</td></tr>
-    <tr><td>12</td><td>肿瘤科</td><td><b>0.62</b></td><td>2.34%</td><td><b>0.62</b></td><td>2.34%</td><td>37.65%</td><td>收入结构均衡</td></tr>
-    <tr><td>13</td><td>皮肤科</td><td><b>0.52</b></td><td>1.96%</td><td><b>0.52</b></td><td>1.96%</td><td>8.08%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>14</td><td>门诊部</td><td><b>0.44</b></td><td>1.66%</td><td><b>0.44</b></td><td>1.66%</td><td>83.97%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>药耗占比83.97%，结构偏重</span></td></tr>
-    <tr><td>15</td><td>老年病科</td><td><b>0.35</b></td><td>1.32%</td><td><b>0.35</b></td><td>1.32%</td><td>28.15%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>16</td><td>呼吸内科</td><td><b>0.29</b></td><td>1.09%</td><td><b>0.29</b></td><td>1.09%</td><td>48.48%</td><td>收入结构均衡</td></tr>
-    <tr><td>17</td><td>消化内科</td><td><b>0.23</b></td><td>0.87%</td><td><b>0.23</b></td><td>0.87%</td><td>25.99%</td><td>收入结构均衡</td></tr>
-    <tr><td>18</td><td>儿科</td><td><b>0.23</b></td><td>0.87%</td><td><b>0.23</b></td><td>0.87%</td><td>30.69%</td><td>收入结构均衡</td></tr>
-    <tr><td>19</td><td>神经外科</td><td><b>0.21</b></td><td>0.79%</td><td><b>0.21</b></td><td>0.79%</td><td>58.67%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>当日药耗占比58.67%</span></td></tr>
-    <tr><td>20</td><td>肾内科</td><td><b>0.18</b></td><td>0.68%</td><td><b>0.18</b></td><td>0.68%</td><td>24.0%</td><td>收入结构均衡</td></tr>
-    <tr><td>21</td><td>内分泌科</td><td><b>0.13</b></td><td>0.49%</td><td><b>0.13</b></td><td>0.49%</td><td>22.45%</td><td>收入结构均衡</td></tr>
-    <tr><td>22</td><td>山大生殖专家门诊</td><td><b>0.11</b></td><td>0.41%</td><td><b>0.11</b></td><td>0.41%</td><td>0.25%</td><td>检查为主(44.02%)</td></tr>
-    <tr><td>23</td><td>泌尿外科</td><td><b>0.08</b></td><td>0.3%</td><td><b>0.08</b></td><td>0.3%</td><td>15.7%</td><td>检查为主(18.87%)</td></tr>
-    <tr><td>24</td><td>胸外科</td><td><b>0.07</b></td><td>0.26%</td><td><b>0.07</b></td><td>0.26%</td><td>30.62%</td><td>收入结构均衡</td></tr>
-    <tr><td>25</td><td>产科</td><td><b>0.04</b></td><td>0.15%</td><td><b>0.04</b></td><td>0.15%</td><td>0.0%</td><td>检查为主(95.0%)</td></tr>
-    <tr><td>26</td><td>口腔科</td><td><b>0.03</b></td><td>0.11%</td><td><b>0.03</b></td><td>0.11%</td><td>6.71%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>27</td><td>护理门诊</td><td><b>0.02</b></td><td>0.08%</td><td><b>0.02</b></td><td>0.08%</td><td>7.29%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>28</td><td>普外科</td><td><b>0.01</b></td><td>0.04%</td><td><b>0.01</b></td><td>0.04%</td><td>4.18%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>29</td><td>耳鼻喉科</td><td><b>0.01</b></td><td>0.04%</td><td><b>0.01</b></td><td>0.04%</td><td>2.95%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>30</td><td>眼科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>100.0%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>药耗占比100.0%，结构偏重</span></td></tr>
-    <tr><td>31</td><td>腋臭项目</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>32</td><td>药学部</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>33</td><td>输血科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>34</td><td>手术室</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>35</td><td>烧伤整形科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>36</td><td>麻醉科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>37</td><td>检验科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>38</td><td>核医学科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>39</td><td>放射科（介入医学科）</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>40</td><td>超声科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>41</td><td>病理科</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
-    <tr><td>42</td><td>病案室</td><td><b>0.0</b></td><td>0.0%</td><td><b>0.0</b></td><td>0.0%</td><td>0%</td><td>收入结构均衡</td></tr>
+    <tr><td>1</td><td>神经肿瘤科</td><td><b>5.11</b></td><td>23.59%</td><td><b>5.11</b></td><td>23.59%</td><td>91.53%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>药耗占比91.53%，结构偏重</span></td></tr>
+    <tr><td>2</td><td>骨科</td><td><b>2.06</b></td><td>9.51%</td><td><b>2.06</b></td><td>9.51%</td><td>37.34%</td><td>检查为主(15.84%)</td></tr>
+    <tr><td>3</td><td>中医康复二组</td><td><b>2.06</b></td><td>9.51%</td><td><b>2.06</b></td><td>9.51%</td><td>4.89%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
+    <tr><td>4</td><td>神经内科</td><td><b>1.79</b></td><td>8.26%</td><td><b>1.79</b></td><td>8.26%</td><td>23.12%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
+    <tr><td>5</td><td>中医康复科</td><td><b>1.72</b></td><td>7.94%</td><td><b>1.72</b></td><td>7.94%</td><td>17.31%</td><td>收入结构均衡</td></tr>
+    <tr><td>6</td><td>急诊科</td><td><b>1.59</b></td><td>7.34%</td><td><b>1.59</b></td><td>7.34%</td><td>12.46%</td><td>检查为主(56.21%)</td></tr>
+    <tr><td>7</td><td>重症医学科</td><td><b>1.55</b></td><td>7.16%</td><td><b>1.55</b></td><td>7.16%</td><td>48.52%</td><td>收入结构均衡</td></tr>
+    <tr><td>8</td><td>心内科</td><td><b>0.93</b></td><td>4.29%</td><td><b>0.93</b></td><td>4.29%</td><td>55.92%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>当日药耗占比55.92%</span></td></tr>
+    <tr><td>9</td><td>健康管理中心</td><td><b>0.74</b></td><td>3.42%</td><td><b>0.74</b></td><td>3.42%</td><td>0.0%</td><td>检查为主(79.36%)</td></tr>
+    <tr><td>10</td><td>医学美容中心</td><td><b>0.67</b></td><td>3.09%</td><td><b>0.67</b></td><td>3.09%</td><td>1.34%</td><td>收入结构均衡</td></tr>
       </tbody>
     </table>
   </div>
 </div>
 
 <div class="card">
-  <h2>七、异常预警</h2>
+  <h2>⚠️ 异常预警</h2>
   <div class="alert-row">
     
     <div class="alert-item alert-yellow">
-      <b>神经肿瘤科</b>：累计营收5.11万，为当月最大贡献科室（占比19.26%）
+      <b>神经肿瘤科</b>：累计营收5.11万，为当月最大贡献科室（占比23.59%）
     </div>
     <div class="alert-item alert-yellow">
       <b>月度进度</b>：达成进度2.04%略低于时间进度3.33%，差距1.29pp
@@ -236,7 +187,6 @@ a:hover { text-decoration: underline; }
 <div class="footer">数据来源：HIS系统 + WPS健管中心报表 | 报告时间：2026年11月01日</div>
 
 </div>
-
 
 <script>
 function isMobile() { return window.innerWidth <= 600; }
@@ -269,7 +219,7 @@ var jianguanChart = echarts.init(document.getElementById('jianguanChart'));
 jianguanChart.setOption({
   tooltip: { trigger: 'axis' },
   grid: { left: isMobile() ? 45 : 55, right: isMobile() ? 15 : 30, bottom: 35, top: 25 },
-  xAxis: { type: 'category', data: ["11/1"], axisLabel: { fontSize: isMobile() ? 10 : 11 } },
+  xAxis: { type: 'category', data: ["1"], axisLabel: { fontSize: isMobile() ? 10 : 11 } },
   yAxis: { type: 'value', name: '万元', axisLabel: { formatter: '{value}', fontSize: isMobile() ? 10 : 11 } },
   series: [
     { name: '健管', type: 'bar', data: [4.87],
@@ -285,10 +235,10 @@ deptChart.setOption({
   tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
   grid: { left: isMobile() ? 80 : 100, right: isMobile() ? 50 : 40, bottom: 20, top: 10 },
   xAxis: { type: 'value', name: '万元', axisLabel: { formatter: '{value}', fontSize: isMobile() ? 10 : 11 } },
-  yAxis: { type: 'category', data: ["医学美容中心", "心内科", "重症医学科", "急诊科", "中医康复科", "神经内科", "中医康复二组", "骨科", "健康管理中心", "神经肿瘤科"], axisLabel: { fontSize: isMobile() ? 10 : 12 } },
+  yAxis: { type: 'category', data: ["医学美容中心", "健康管理中心", "心内科", "重症医学科", "急诊科", "中医康复科", "神经内科", "中医康复二组", "骨科", "神经肿瘤科"], axisLabel: { fontSize: isMobile() ? 10 : 12 } },
   series: [{
     type: 'bar', barWidth: isMobile() ? 14 : 18,
-    data: [0.67, 0.93, 1.55, 1.59, 1.72, 1.79, 2.06, 2.06, 4.87, 5.11],
+    data: [0.67, 0.74, 0.93, 1.55, 1.59, 1.72, 1.79, 2.06, 2.06, 5.11],
     itemStyle: {
       borderRadius: [0, 4, 4, 0],
       color: function(p) {
@@ -296,7 +246,7 @@ deptChart.setOption({
         return colors[p.dataIndex] || '#1a73e8';
       }
     },
-    label: { show: true, position: 'right', formatter: function(p) { return p.value + '万(' + (p.value / 26.53 * 100).toFixed(1) + '%)'; }, fontSize: isMobile() ? 9 : 11 }
+    label: { show: true, position: 'right', formatter: function(p) { return p.value + '万(' + (p.value / 21.66 * 100).toFixed(1) + '%)'; }, fontSize: isMobile() ? 9 : 11 }
   }]
 });
 
@@ -317,12 +267,13 @@ structChart.setOption({
     data: [
       { value: 8.37, name: '药品', itemStyle: { color: '#1a73e8' } },
       { value: 0.88, name: '耗材', itemStyle: { color: '#4285f4' } },
-      { value: 2.92, name: '检查', itemStyle: { color: '#34a853' } },
+      { value: 3.51, name: '检查', itemStyle: { color: '#34a853' } },
       { value: 3.15, name: '治疗', itemStyle: { color: '#fbbc04' } },
-      { value: 11.2, name: '其他', itemStyle: { color: '#9aa0a6' } }
+      { value: 6.48, name: '其他', itemStyle: { color: '#9aa0a6' } }
     ]
   }]
 });
+
 
 var progressChart = echarts.init(document.getElementById('progressChart'));
 progressChart.setOption({
@@ -343,7 +294,7 @@ progressChart.setOption({
       radius: '90%', center: ['50%', '60%'],
       pointer: { show: false },
       progress: { show: true, overlap: false, roundCap: true, clip: false,
-        itemStyle: { color: '#34a853' }
+        itemStyle: { color: '#bdc1c6' }
       },
       axisLine: { lineStyle: { width: 10, color: [[1, '#e8eaed']] } },
       axisTick: { show: false }, splitLine: { show: false },
@@ -355,16 +306,11 @@ progressChart.setOption({
     }
   ],
   graphic: [
-    { type: 'text', left: 'center', top: '30%',
-      style: { text: '达成 2.04%', fontSize: isMobile() ? 14 : 16, fontWeight: 'bold', fill: '#1a73e8' } },
-    { type: 'text', left: 'center', top: '48%',
-      style: { text: '时间 3.33%', fontSize: isMobile() ? 11 : 12, fill: '#888' } }
+    { type: 'text', left: 'center', top: '26%',
+      style: { text: '落后 -1.29pp', fontSize: isMobile() ? 15 : 17, fontWeight: 'bold', fill: '#d93025' } },
+    { type: 'text', left: 'center', top: '46%',
+      style: { text: '达成 2.04% · 时间 3.33%', fontSize: isMobile() ? 10 : 11, fill: '#5f6368' } }
   ]
-});
-
-window.addEventListener('resize', function() {
-  trendChart.resize(); jianguanChart.resize(); deptChart.resize();
-  structChart.resize(); progressChart.resize();
 });
 </script>
 </body>

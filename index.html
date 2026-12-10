@@ -19,355 +19,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>医院 2026年经营总览</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script>
-if(typeof echarts==='undefined'){document.write('<scr'+'ipt src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"><\/scr'+'ipt>')}
-</script>
 <style>
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #333; padding: 12px; }
 .container { max-width: 1000px; margin: 0 auto; }
-.header { background: linear-gradient(135deg, #1a73e8, #4285f4); color: #fff; padding: 18px 20px; border-radius: 12px; margin-bottom: 14px; position: relative; }
-.header h1 { font-size: 20px; font-weight: 600; }
-.header .meta { font-size: 12px; opacity: 0.85; margin-top: 4px; }
-.nav-back { position: absolute; top: 14px; right: 16px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; background: rgba(255,255,255,0.2); border-radius: 6px; color: #fff; text-decoration: none; font-size: 12px; }
-.nav-back:hover { background: rgba(255,255,255,0.35); }
-.breadcrumb { font-size: 12px; color: #888; margin-bottom: 8px; }
-.breadcrumb a { color: #1a73e8; text-decoration: none; }
-.nav-row { display: flex; justify-content: space-between; margin-bottom: 14px; }
-.nav-link { display: inline-block; padding: 6px 14px; background: #fff; border-radius: 8px; color: #1a73e8; text-decoration: none; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.nav-link.disabled { color: #ccc; pointer-events: none; }
-.kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.kpi-card { flex: 1 1 calc(50% - 5px); min-width: 0; background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-.kpi-card .label { font-size: 11px; color: #888; margin-bottom: 3px; }
-.kpi-card .value { font-size: 22px; font-weight: 700; color: #1a73e8; }
-.kpi-card .sub { font-size: 11px; color: #666; margin-top: 3px; }
-.kpi-card .up { color: #34a853; }
-.kpi-card .down { color: #ea4335; }
 .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
-.chart-box { width: 100%; height: 300px; }
-.chart-box-sm { width: 100%; height: 280px; }
-.chart-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.chart-row .card { flex: 1 1 calc(50% - 7px); min-width: 0; margin-bottom: 0; }
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
-th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #f0f0f0; }
 th { background: #f8f9fa; font-weight: 600; color: #555; font-size: 12px; position: sticky; top: 0; }
 tr:hover { background: #f8f9fa; }
-.alert-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-.alert-item { flex: 1 1 100%; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
-.alert-red { background: #fce8e6; border-left: 3px solid #d93025; }
-.alert-green { background: #e6f4ea; border-left: 3px solid #1e8e3e; }
-.alert-yellow { background: #fef7e0; border-left: 3px solid #e37400; }
-.footer { text-align: center; font-size: 11px; color: #aaa; padding: 12px 0; }
-.scroll-hint { display: none; font-size: 11px; color: #999; text-align: right; margin-bottom: 4px; }
 a { color: #1a73e8; text-decoration: none; }
 a:hover { text-decoration: underline; }
+.up { color: #34a853; }
+.down { color: #ea4335; }
+.footer { text-align: center; font-size: 11px; color: #aaa; padding: 12px 0; }
+.chart-box { width: 100%; height: 300px; }
+.chart-box-sm { width: 100%; height: 280px; }
+.breadcrumb { font-size: 12px; color: #888; margin-bottom: 12px; }
+.breadcrumb a { color: #1a73e8; }
 @media (min-width: 601px) {
   body { padding: 20px; }
-  .header { padding: 24px 32px; margin-bottom: 20px; }
-  .header h1 { font-size: 22px; }
-  .kpi-row { gap: 16px; margin-bottom: 20px; }
-  .kpi-card { flex: 1; padding: 18px 20px; }
-  .kpi-card .label { font-size: 12px; }
-  .kpi-card .value { font-size: 26px; }
-  .kpi-card .sub { font-size: 12px; }
-  .card { padding: 20px 24px; margin-bottom: 20px; }
-  .chart-box { height: 320px; }
+  .card { padding: 20px 24px; }
+  .card h2 { font-size: 16px; }
   table { font-size: 13px; }
-  .alert-item { flex: 1; font-size: 13px; }
+  th, td { padding: 8px 12px; }
 }
 @media (max-width: 600px) {
-  .kpi-card .value { font-size: 20px; }
   .chart-box { height: 260px; }
   .chart-box-sm { height: 240px; }
-  .scroll-hint { display: block; }
   table { font-size: 12px; }
   th, td { padding: 6px 8px; }
 }
 
-.header { background: linear-gradient(135deg, #1a73e8, #4285f4); color: #fff; padding: 24px 20px; border-radius: 12px; margin-bottom: 16px; text-align: center; }
-.header h1 { font-size: 22px; font-weight: 700; }
-.header .sub { font-size: 13px; opacity: 0.85; margin-top: 6px; }
-.kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-.kpi-card { flex: 1 1 calc(50% - 5px); min-width: 0; background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); text-align: center; }
-.kpi-card .label { font-size: 11px; color: #888; margin-bottom: 4px; }
-.kpi-card .value { font-size: 22px; font-weight: 700; color: #1a73e8; }
-.kpi-card .unit { font-size: 12px; color: #888; }
-.month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
-.month-card { border-radius: 10px; padding: 14px 8px; text-align: center; transition: transform .2s; }
-.month-card.active { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.06); cursor: pointer; }
-.month-card.active:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-.month-card.active a { text-decoration: none; color: inherit; display: block; }
-.month-card.inactive { background: #f0f0f0; color: #bbb; }
-.month-num { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-.month-card.active .month-num { color: #1a73e8; }
-.month-rev { font-size: 13px; color: #333; margin-bottom: 2px; }
-.month-card.inactive .month-rev { color: #bbb; }
-.month-status { font-size: 10px; }
-.month-card.active .month-status { color: #34a853; }
-.month-card.inactive .month-status { color: #ccc; }
-.chart-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.chart-row .card { flex: 1 1 100%; margin-bottom: 0; }
-@media (min-width: 601px) {
-  .kpi-card { flex: 1; padding: 18px 20px; }
-  .kpi-card .value { font-size: 26px; }
-  .month-grid { grid-template-columns: repeat(6, 1fr); gap: 14px; }
-  .header h1 { font-size: 26px; }
-}
 </style>
 </head>
 <body>
 <div class="container">
-
-<div class="header">
-  <h1>🏥 医院 2026年经营总览</h1>
-  <div class="sub">数据截至 2026年11月1日</div>
-</div>
-
-<div class="breadcrumb">📍 首页 &gt; 2026年</div>
-
-<div class="kpi-row">
-  <div class="kpi-card">
-    <div class="label">年度累计营收</div>
-    <div class="value">11746.58<span class="unit"> 万</span></div>
+  <div class="header">
+    <h1>🏥 医院 2026年经营总览</h1>
+    <div class="sub">数据截至 2026年12月9日</div>
   </div>
-  <div class="kpi-card">
-    <div class="label">月均营收</div>
-    <div class="value">1067.87<span class="unit"> 万</span></div>
+  <div class="breadcrumb">📍 首页 &gt; 2026年</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="label">年度累计营收</div><div class="value">13857.93<span class="unit"> 万</span></div></div>
+    <div class="kpi-card"><div class="label">月均营收</div><div class="value">1154.83<span class="unit"> 万</span></div></div>
+    <div class="kpi-card"><div class="label">日均营收</div><div class="value">40.4<span class="unit"> 万</span></div></div>
+    <div class="kpi-card"><div class="label">已完成月数</div><div class="value">12<span class="unit"> / 12 月</span></div></div>
   </div>
-  <div class="kpi-card">
-    <div class="label">日均营收</div>
-    <div class="value">38.51<span class="unit"> 万</span></div>
+
+  <div class="card">
+    <h2>📈 月度营收趋势（1-12月）</h2>
+    <div id="monthTrend" class="chart-box"></div>
   </div>
-  <div class="kpi-card">
-    <div class="label">已完成月数</div>
-    <div class="value">11<span class="unit"> / 12 月</span></div>
+
+  <div class="card">
+    <h2>📅 月度导航</h2>
+    <div class="month-grid"><div class="month-card active"><a href="01.html"><div class="month-num">1月</div><div class="month-rev">680.1万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="02.html"><div class="month-num">2月</div><div class="month-rev">617.56万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="03.html"><div class="month-num">3月</div><div class="month-rev">1208.38万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="04.html"><div class="month-num">4月</div><div class="month-rev">1183.37万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="05.html"><div class="month-num">5月</div><div class="month-rev">990.86万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="06.html"><div class="month-num">6月</div><div class="month-rev">1078.69万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="07.html"><div class="month-num">7月</div><div class="month-rev">1500.55万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="831.html"><div class="month-num">8月</div><div class="month-rev">1865.52万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="930.html"><div class="month-num">9月</div><div class="month-rev">1408.1万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="1031.html"><div class="month-num">10月</div><div class="month-rev">1440.15万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="1130.html"><div class="month-num">11月</div><div class="month-rev">1545.81万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card active"><a href="1209.html"><div class="month-num">12月</div><div class="month-rev">338.84万</div><div class="month-status">✓ 已出</div></a></div></div>
   </div>
-</div>
 
-<div class="card">
-  <h2>📈 月度营收趋势（1-11月）</h2>
-  <div id="monthTrendChart" class="chart-box"></div>
-</div>
-
-<div class="card">
-  <h2>📅 月度导航</h2>
-  <div class="month-grid">
-    
-        <div class="month-card active">
-          <a href="01.html">
-            <div class="month-num">1月</div>
-            <div class="month-rev">680.1万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="02.html">
-            <div class="month-num">2月</div>
-            <div class="month-rev">617.56万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="03.html">
-            <div class="month-num">3月</div>
-            <div class="month-rev">1208.38万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="04.html">
-            <div class="month-num">4月</div>
-            <div class="month-rev">1183.37万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="05.html">
-            <div class="month-num">5月</div>
-            <div class="month-rev">990.87万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="06.html">
-            <div class="month-num">6月</div>
-            <div class="month-rev">1078.7万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="07.html">
-            <div class="month-num">7月</div>
-            <div class="month-rev">1453.63万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="08.html">
-            <div class="month-num">8月</div>
-            <div class="month-rev">1818.87万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="09.html">
-            <div class="month-num">9月</div>
-            <div class="month-rev">1334.45万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="10.html">
-            <div class="month-num">10月</div>
-            <div class="month-rev">1354.12万</div>
-            <div class="month-status">✓ 已出</div>
-          </a>
-        </div>
-        <div class="month-card active">
-          <a href="11.html">
-            <div class="month-num">11月</div>
-            <div class="month-rev">26.53万</div>
-            <div class="month-status">📊1天</div>
-          </a>
-        </div>
-        <div class="month-card inactive">
-          <span>
-            <div class="month-num">12月</div>
-            <div class="month-rev">—</div>
-            <div class="month-status">未出</div>
-          </span>
-        </div>
+  <div class="card">
+    <h2>📊 本年度各月度数据一览</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>月份</th><th>营收(万)</th><th>门诊人次</th><th>住院人次</th><th>手术台次</th><th>日均(万)</th></tr></thead>
+        <tbody><tr><td><a href="01.html">1月</a></td><td><b>680.1</b></td><td>4,830</td><td>473</td><td>41</td><td>21.94</td></tr><tr><td><a href="02.html">2月</a></td><td><b>617.56</b></td><td>3,711</td><td>456</td><td>27</td><td>22.06</td></tr><tr><td><a href="03.html">3月</a></td><td><b>1208.38</b></td><td>6,635</td><td>661</td><td>55</td><td>38.98</td></tr><tr><td><a href="04.html">4月</a></td><td><b>1183.37</b></td><td>6,741</td><td>717</td><td>93</td><td>39.45</td></tr><tr><td><a href="05.html">5月</a></td><td><b>990.86</b></td><td>7,346</td><td>749</td><td>100</td><td>31.96</td></tr><tr><td><a href="06.html">6月</a></td><td><b>1078.69</b></td><td>8,606</td><td>797</td><td>114</td><td>35.96</td></tr><tr><td><a href="07.html">7月</a></td><td><b>1500.55</b></td><td>7,884</td><td>7,134</td><td>99</td><td>48.4</td></tr><tr><td><a href="831.html">8月</a></td><td><b>1865.52</b></td><td>8,772</td><td>6,517</td><td>127</td><td>60.18</td></tr><tr><td><a href="930.html">9月</a></td><td><b>1408.1</b></td><td>8,032</td><td>6,319</td><td>92</td><td>46.94</td></tr><tr><td><a href="1031.html">10月</a></td><td><b>1440.15</b></td><td>8,194</td><td>6,052</td><td>135</td><td>46.46</td></tr><tr><td><a href="1130.html">11月</a></td><td><b>1545.81</b></td><td>9,744</td><td>6,700</td><td>148</td><td>51.53</td></tr><tr><td><a href="1209.html">12月</a></td><td><b>338.84</b></td><td>2,639</td><td>2,155</td><td>40</td><td>37.65</td></tr></tbody>
+      </table>
+    </div>
   </div>
+
+  <div class="footer">医院经营日报系统 v2 | 数据更新：2026年12月9日</div>
 </div>
-
-<div class="card">
-  <h2>📊 本年度各月度数据一览</h2>
-  <div style="overflow-x:auto">
-  <table>
-    <thead>
-      <tr><th>月份</th><th>营收(万)</th><th>门诊人次</th><th>住院人次</th><th>手术台次</th><th>日均(万)</th></tr>
-    </thead>
-    <tbody>
-      <tr style="">
-        <td><a href="01.html">1月</a> <span style="font-size:10px;color:#e37400">🌱爬坡期</span></td>
-        <td><b>680.1</b></td>
-        <td>4,830</td>
-        <td>473</td>
-        <td>41</td>
-        <td>21.94</td>
-      </tr>
-      <tr style="">
-        <td><a href="02.html">2月</a> <span style="font-size:10px;color:#e37400">🌱爬坡期</span></td>
-        <td><b>617.56</b></td>
-        <td>3,711</td>
-        <td>456</td>
-        <td>27</td>
-        <td>22.06</td>
-      </tr>
-      <tr style="">
-        <td><a href="03.html">3月</a> <span style="font-size:10px;color:#e37400">🌱爬坡期</span></td>
-        <td><b>1208.38</b></td>
-        <td>6,635</td>
-        <td>661</td>
-        <td>55</td>
-        <td>38.98</td>
-      </tr>
-      <tr style="">
-        <td><a href="04.html">4月</a> <span style="font-size:10px;color:#e37400">🌱爬坡期</span></td>
-        <td><b>1183.37</b></td>
-        <td>6,741</td>
-        <td>717</td>
-        <td>93</td>
-        <td>39.45</td>
-      </tr>
-      <tr style="">
-        <td><a href="05.html">5月</a></td>
-        <td><b>990.87</b></td>
-        <td>7,346</td>
-        <td>749</td>
-        <td>100</td>
-        <td>31.96</td>
-      </tr>
-      <tr style="">
-        <td><a href="06.html">6月</a></td>
-        <td><b>1078.7</b></td>
-        <td>8,606</td>
-        <td>797</td>
-        <td>114</td>
-        <td>35.96</td>
-      </tr>
-      <tr style="background:#e8f0fe">
-        <td><a href="07.html">7月</a> <span style="font-size:10px;color:#34a853">✓完整</span></td>
-        <td><b>1453.63</b></td>
-        <td>—</td>
-        <td>—</td>
-        <td>—</td>
-        <td>46.89</td>
-      </tr>
-      <tr style="background:#e8f0fe">
-        <td><a href="08.html">8月</a> <span style="font-size:10px;color:#34a853">✓完整</span></td>
-        <td><b>1818.87</b></td>
-        <td>—</td>
-        <td>—</td>
-        <td>—</td>
-        <td>58.67</td>
-      </tr>
-      <tr style="background:#e8f0fe">
-        <td><a href="09.html">9月</a> <span style="font-size:10px;color:#34a853">✓完整</span></td>
-        <td><b>1334.45</b></td>
-        <td>—</td>
-        <td>—</td>
-        <td>—</td>
-        <td>44.48</td>
-      </tr>
-      <tr style="background:#e8f0fe">
-        <td><a href="10.html">10月</a> <span style="font-size:10px;color:#34a853">✓完整</span></td>
-        <td><b>1354.12</b></td>
-        <td>—</td>
-        <td>—</td>
-        <td>—</td>
-        <td>43.68</td>
-      </tr>
-      <tr style="background:#e8f0fe">
-        <td><a href="11.html">11月</a> <span style="font-size:10px;color:#1a73e8">📊1天</span></td>
-        <td><b>26.53</b></td>
-        <td>—</td>
-        <td>—</td>
-        <td>—</td>
-        <td>26.53</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-</div>
-
-<div class="footer">医院经营日报系统 v2 | 数据更新：2026年11月1日</div>
-
-</div>
-
-
 <script>
-function isMobile() { return window.innerWidth <= 600; }
-var monthTrendChart = echarts.init(document.getElementById('monthTrendChart'));
-monthTrendChart.setOption({
-  tooltip: { trigger: 'axis', formatter: function(p) { return p[0].name + '<br/>' + p.map(function(s){ return s.marker + s.seriesName + ': ' + s.value + '万'; }).join('<br/>'); } },
-  grid: { left: isMobile() ? 45 : 55, right: isMobile() ? 15 : 30, bottom: 35, top: 25 },
-  xAxis: { type: 'category', data: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月(1天)"], axisLabel: { fontSize: isMobile() ? 10 : 12 } },
-  yAxis: { type: 'value', name: '万元', axisLabel: { formatter: '{value}', fontSize: isMobile() ? 10 : 11 } },
-  series: [{
-    name: '月度营收', type: 'bar', data: [680.1, 617.56, 1208.38, 1183.37, 990.87, 1078.7, 1453.63, 1818.87, 1334.45, 1354.12, 26.53],
-    itemStyle: {
-      color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#4285f4' }, { offset: 1, color: '#1a73e8' }]),
-      borderRadius: [4, 4, 0, 0]
-    },
-    barMaxWidth: 40,
-    label: { show: true, position: 'top', fontSize: isMobile() ? 9 : 11, formatter: '{c}万' }
-  }]
+var chart = echarts.init(document.getElementById('monthTrend'));
+chart.setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 55, right: 25, top: 35, bottom: 45 },
+  xAxis: { type: 'category', data: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'], axisLabel: { fontSize: 11 } },
+  yAxis: { type: 'value', name: '万元', axisLabel: { fontSize: 11 } },
+  series: [{ type: 'bar', data: [680.1,617.56,1208.38,1183.37,990.86,1078.69,1500.55,1865.52,1408.1,1440.15,1545.81,338.84], barMaxWidth: 34,
+    itemStyle: { color: '#1a73e8', borderRadius: [4,4,0,0] },
+    label: { show: true, position: 'top', fontSize: 10, formatter: '{c}' } }]
 });
-window.addEventListener('resize', function() { monthTrendChart.resize(); });
+window.addEventListener('resize', function(){ chart.resize(); });
 </script>
 </body>
 </html>
