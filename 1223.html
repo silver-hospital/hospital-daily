@@ -94,7 +94,7 @@ tr:hover { background: #f8f9fa; }
 
 <div class="nav-row">
   <a href="1222.html" class="nav-link">← 前一天</a>
-  <span class="nav-link disabled">已是最后一天</span>
+  <a href="1224.html" class="nav-link">后一天 →</a>
 </div>
 
 <div class="kpi-row">
@@ -157,13 +157,13 @@ tr:hover { background: #f8f9fa; }
       </thead>
       <tbody>
     <tr><td>1</td><td>神经肿瘤科</td><td><b>6.87</b></td><td>15.48%</td><td><b>141.47</b></td><td>17.67%</td><td>85.56%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>药耗占比85.56%，结构偏重</span></td></tr>
-    <tr><td>2</td><td>中医康复科</td><td><b>4.5</b></td><td>10.14%</td><td><b>101.02</b></td><td>12.62%</td><td>10.94%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
+    <tr><td>2</td><td>康复医学科</td><td><b>4.5</b></td><td>10.14%</td><td><b>101.02</b></td><td>12.62%</td><td>10.94%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
     <tr><td>3</td><td>骨科</td><td><b>2.79</b></td><td>6.29%</td><td><b>53.06</b></td><td>6.63%</td><td>48.75%</td><td>收入结构均衡</td></tr>
     <tr><td>4</td><td>急诊科</td><td><b>4.05</b></td><td>9.13%</td><td><b>48.59</b></td><td>6.07%</td><td>11.67%</td><td>检查为主(57.48%)</td></tr>
     <tr><td>5</td><td>心内科</td><td><b>2.11</b></td><td>4.75%</td><td><b>47.97</b></td><td>5.99%</td><td>24.5%</td><td>收入结构均衡</td></tr>
     <tr><td>6</td><td>神经内科</td><td><b>1.82</b></td><td>4.1%</td><td><b>47.6</b></td><td>5.94%</td><td>28.99%</td><td>检查为主(26.99%)</td></tr>
     <tr><td>7</td><td>重症医学科</td><td><b>2.84</b></td><td>6.4%</td><td><b>46.79</b></td><td>5.84%</td><td>27.26%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
-    <tr><td>8</td><td>中医康复二组</td><td><b>2.05</b></td><td>4.62%</td><td><b>44.58</b></td><td>5.57%</td><td>4.12%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
+    <tr><td>8</td><td>中医康复科</td><td><b>2.05</b></td><td>4.62%</td><td><b>44.58</b></td><td>5.57%</td><td>4.12%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
     <tr><td>9</td><td>肾内科</td><td><b>2.01</b></td><td>4.53%</td><td><b>41.19</b></td><td>5.14%</td><td>26.94%</td><td><span style='background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:11px'>治疗收入为主，技术含量高</span></td></tr>
     <tr><td>10</td><td>泌尿外科</td><td><b>5.44</b></td><td>12.26%</td><td><b>40.32</b></td><td>5.04%</td><td>56.03%</td><td><span style='background:#fef7e0;color:#e37400;padding:2px 6px;border-radius:4px;font-size:11px'>当日药耗占比56.03%</span></td></tr>
       </tbody>
@@ -235,7 +235,7 @@ deptChart.setOption({
   tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
   grid: { left: isMobile() ? 80 : 100, right: isMobile() ? 50 : 40, bottom: 20, top: 10 },
   xAxis: { type: 'value', name: '万元', axisLabel: { formatter: '{value}', fontSize: isMobile() ? 10 : 11 } },
-  yAxis: { type: 'category', data: ["神经内科", "肾内科", "中医康复二组", "心内科", "骨科", "重症医学科", "急诊科", "中医康复科", "泌尿外科", "神经肿瘤科"], axisLabel: { fontSize: isMobile() ? 10 : 12 } },
+  yAxis: { type: 'category', data: ["神经内科", "肾内科", "中医康复科", "心内科", "骨科", "重症医学科", "急诊科", "康复医学科", "泌尿外科", "神经肿瘤科"], axisLabel: { fontSize: isMobile() ? 10 : 12 } },
   series: [{
     type: 'bar', barWidth: isMobile() ? 14 : 18,
     data: [1.82, 2.01, 2.05, 2.11, 2.79, 2.84, 4.05, 4.5, 5.44, 6.87],
