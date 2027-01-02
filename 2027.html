@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function() {
+  var baseUrl = window.location.href.replace(/\/[^\/]*$/, '/');
+  document.addEventListener('DOMContentLoaded', function() {
+    var links = document.querySelectorAll('a[href]');
+    links.forEach(function(link) {
+      var href = link.getAttribute('href');
+      if (href && !href.match(/^(https?:|mailto:|tel:|#|javascript:)/)) {
+        link.setAttribute('href', baseUrl + href);
+      }
+    });
+  });
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医院 2027年经营总览</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #333; padding: 12px; }
+.container { max-width: 1000px; margin: 0 auto; }
+.header { background: linear-gradient(135deg, #1a73e8, #4285f4); color: #fff; padding: 18px 20px; border-radius: 12px; margin-bottom: 14px; position: relative; }
+.header h1 { font-size: 20px; font-weight: 600; }
+.header .sub, .header .meta { font-size: 12px; opacity: .85; margin-top: 4px; }
+.nav-back { position: absolute; top: 14px; right: 16px; padding: 5px 12px; background: rgba(255,255,255,.2); border-radius: 6px; color: #fff; font-size: 12px; }
+.nav-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.nav-link { display: inline-block; padding: 6px 14px; background: #fff; border-radius: 8px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.nav-link.disabled { color: #aaa; pointer-events: none; }
+.kpi-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi-card { min-width: 0; background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.kpi-card .label { font-size: 11px; color: #888; margin-bottom: 3px; }
+.kpi-card .value { font-size: 22px; font-weight: 700; color: #1a73e8; }
+.kpi-card .sub { font-size: 11px; color: #666; margin-top: 3px; }
+.kpi-card .unit { font-size: 12px; font-weight: 400; color: #888; }
+.month-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.month-card { background: #f8faff; border: 1px solid #e5edff; border-radius: 10px; text-align: center; }
+.month-card a { display: block; padding: 14px 8px; }
+.month-num { font-size: 15px; font-weight: 600; }
+.month-rev { margin-top: 5px; font-size: 18px; font-weight: 700; }
+.month-status { margin-top: 4px; font-size: 11px; color: #34a853; }
+.card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+th { background: #f8f9fa; font-weight: 600; color: #555; font-size: 12px; position: sticky; top: 0; }
+tr:hover { background: #f8f9fa; }
+a { color: #1a73e8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.up { color: #34a853; }
+.down { color: #ea4335; }
+.footer { text-align: center; font-size: 11px; color: #aaa; padding: 12px 0; }
+.chart-box { width: 100%; height: 300px; }
+.chart-box-sm { width: 100%; height: 280px; }
+.breadcrumb { font-size: 12px; color: #888; margin-bottom: 12px; }
+.breadcrumb a { color: #1a73e8; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (min-width: 601px) {
+  body { padding: 20px; }
+  .header { padding: 24px 32px; margin-bottom: 20px; }
+  .header h1 { font-size: 22px; }
+  .kpi-row { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-bottom: 20px; }
+  .kpi-card { padding: 18px 20px; }
+  .kpi-card .label { font-size: 12px; }
+  .kpi-card .value { font-size: 26px; }
+  .month-grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; }
+  .card { padding: 20px 24px; }
+  .card h2 { font-size: 16px; }
+  table { font-size: 13px; }
+  th, td { padding: 8px 12px; }
+}
+@media (max-width: 600px) {
+  .chart-box { height: 260px; }
+  .chart-box-sm { height: 240px; }
+  table { font-size: 12px; }
+  th, td { padding: 6px 8px; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🏥 医院 2027年经营总览</h1>
+    <div class="sub">数据截至 2027年1月1日</div>
+  </div>
+  <div class="breadcrumb">📍 首页 &gt; 2027年<span style="margin-left:10px;">年度切换：<a href="index.html">2026年度</a> | <span style="color:#555;font-weight:600;">2027年度</span></span></div>
+  <div style="margin:0 0 14px;padding:10px 14px;border:1px solid #f5c26b;background:#fff8e6;color:#8a5a00;border-radius:8px;font-size:12px;line-height:1.7;">⚠️ <b>健管待录入/暂非最终值</b>：1月1日 WPS实收尚未录入，当前暂按0计算，<b>不是已核实0</b>；补录后需回溯更新本页及月/年累计。</div>
+  <div style="margin:0 0 14px;padding:9px 13px;border-left:4px solid #fbbc04;background:#fffdf5;color:#7a5b00;border-radius:6px;font-size:12px;"><b>临时口径，待正式指标确认</b>：2027年各月目标暂按1300万元/月测算，不代表院方已下达。</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="label">年度累计营收</div><div class="value">27.18<span class="unit"> 万</span></div></div>
+    <div class="kpi-card"><div class="label">月均营收</div><div class="value">27.18<span class="unit"> 万</span></div></div>
+    <div class="kpi-card"><div class="label">日均营收</div><div class="value">27.18<span class="unit"> 万</span></div></div>
+    <div class="kpi-card"><div class="label">已完成月数</div><div class="value">1<span class="unit"> / 12 月</span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>📈 月度营收趋势（1-1月）</h2>
+    <div id="monthTrend" class="chart-box"></div>
+  </div>
+
+  <div class="card">
+    <h2>📅 月度导航</h2>
+    <div class="month-grid"><div class="month-card active"><a href="2027_01.html"><div class="month-num">1月</div><div class="month-rev">27.18万</div><div class="month-status">✓ 已出</div></a></div><div class="month-card inactive"><span><div class="month-num">2月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">3月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">4月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">5月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">6月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">7月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">8月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">9月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">10月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">11月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div><div class="month-card inactive"><span><div class="month-num">12月</div><div class="month-rev">—</div><div class="month-status">未出</div></span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>📊 本年度各月度数据一览</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>月份</th><th>营收(万)</th><th>门诊人次</th><th>住院人次</th><th>手术台次</th><th>日均(万)</th></tr></thead>
+        <tbody><tr><td><a href="2027_01.html">1月</a></td><td><b>27.18</b></td><td>248</td><td>169</td><td>4</td><td>27.18</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">医院经营日报系统 v2 | 数据更新：2027年1月1日</div>
+</div>
+<script>
+var chart = echarts.init(document.getElementById('monthTrend'));
+chart.setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 55, right: 25, top: 35, bottom: 45 },
+  xAxis: { type: 'category', data: ['1月'], axisLabel: { fontSize: 11 } },
+  yAxis: { type: 'value', name: '万元', axisLabel: { fontSize: 11 } },
+  series: [{ type: 'bar', data: [27.18], barMaxWidth: 34,
+    itemStyle: { color: '#1a73e8', borderRadius: [4,4,0,0] },
+    label: { show: true, position: 'top', fontSize: 10, formatter: '{c}' } }]
+});
+window.addEventListener('resize', function(){ chart.resize(); });
+</script>
+</body>
+</html>

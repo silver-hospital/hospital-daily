@@ -92,16 +92,19 @@ tr:hover { background: #f8f9fa; }
 
 <div class="breadcrumb"><a href="index.html">首页</a> &gt; <a href="index.html">2026年</a> &gt; <a href="12.html">12月</a> &gt; 12月30日</div>
 
+
+
+
 <div class="nav-row">
   <a href="1229.html" class="nav-link">← 前一天</a>
-  <span class="nav-link disabled">已是最后一天</span>
+  <a href="1231.html" class="nav-link">后一天 →</a>
 </div>
 
 <div class="kpi-row">
   <div class="kpi-card">
     <div class="label">今日营收（全口径）</div>
     <div class="value">40.16<span style="font-size:14px;color:#888">万</span></div>
-    <div class="sub">目标41.94万 <span class="down">-1.78万</span><br>HIS 36.65 + 健管 3.51</div>
+    <div class="sub">目标41.94万 <span class="down">-1.78万</span> · 日环比 <span class="up">+11.24%</span><br>HIS 36.65 + 健管 3.51</div>
   </div>
   <div class="kpi-card">
     <div class="label">12月累计（全口径）</div>
@@ -127,7 +130,7 @@ tr:hover { background: #f8f9fa; }
 
 <div class="card">
   <h2>🩺 健管中心营收趋势 <span style="font-size:12px;color:#888;font-weight:400">（WPS 实际收款口径）</span></h2>
-  <div style="font-size:13px;color:#444;line-height:1.8;margin:2px 0 8px;background:#f8f9fa;border-radius:6px;padding:8px 12px">📊 年度累计 <b style="color:#1a73e8">746.95 万</b><span style="font-size:11px;color:#999">（1/1–12/30，全年WPS实收，上半年为月度数）</span>　|　本月累计 <b style="color:#1a73e8">78.90 万</b>（30 天，日均 <b>2.63 万</b>）　|　本周 12/28–12/30：<b>7.50 万</b>　|　上周同期 12/21–12/23：4.98 万，环比 <b style="color:#188038">+50.6%</b></div>
+  <div style="font-size:13px;color:#444;line-height:1.8;margin:2px 0 8px;background:#f8f9fa;border-radius:6px;padding:8px 12px">📊 年度累计 <b style="color:#1a73e8">746.95 万</b><span style="font-size:11px;color:#999">（2026/1/1–2026/12/30，全年WPS实收，2026上半年为月度数）</span>　|　本月累计 <b style="color:#1a73e8">78.90 万</b>（30 天，日均 <b>2.63 万</b>）　|　本周 12/28–12/30：<b>7.50 万</b>　|　上周同期 12/21–12/23：4.98 万，环比 <b style="color:#188038">+50.6%</b></div>
   <div id="jianguanChart" class="chart-box" style="height:220px"></div>
 </div>
 
@@ -280,7 +283,7 @@ deptChart.setOption({
         return colors[p.dataIndex] || '#1a73e8';
       }
     },
-    label: { show: true, position: 'right', formatter: function(p) { return p.value + '万(' + (p.value / 36.65 * 100).toFixed(1) + '%)'; }, fontSize: isMobile() ? 9 : 11 }
+    label: { show: true, position: 'right', formatter: function(p) { return p.value + '万(' + (p.value / 40.16 * 100).toFixed(1) + '%)'; }, fontSize: isMobile() ? 9 : 11 }
   }]
 });
 
